@@ -1,0 +1,22 @@
+<!-- @dsCard group="Brand" viewport="700x230" name="Logo" subtitle="Primary mark on near-black — always give it room to breathe" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 0; background: var(--bg-page); }
+  .stage { position: relative; height: 230px; display: grid; place-items: center; overflow: hidden; }
+  .glow { position: absolute; inset: 0; background: var(--grad-glow); }
+  img { position: relative; width: 220px; height: auto; filter: drop-shadow(0 12px 40px rgba(123,31,232,0.35)); }
+  .cap { position: absolute; bottom: 14px; left: 20px; font-family: var(--font-mono); font-size: 11px; color: var(--text-faint); letter-spacing: .05em; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="glow"></div>
+    <img src="../assets/g2code-logo.png" alt="G2 Code">
+    <div class="cap">g2code-logo.png · clear space ≥ height of the “2”</div>
+  </div>
+</body>
+</html>

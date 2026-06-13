@@ -1,0 +1,30 @@
+<!-- @dsCard group="Spacing" viewport="700x170" name="Radii & Elevation" subtitle="Soft corners + deep shadows and the violet glow" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--bg-page); display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .grp { display: flex; gap: 16px; align-items: center; }
+  .r { width: 70px; height: 70px; background: var(--surface-raised); border: 1px solid var(--border); display: grid; place-items: end; }
+  .e { width: 84px; height: 70px; background: var(--surface-card); border-radius: 14px; }
+  .n { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); padding: 5px; }
+  .div { width: 1px; height: 64px; background: var(--divider); }
+</style>
+</head>
+<body>
+  <div class="grp">
+    <div class="r" style="border-radius:6px"><span class="n">xs</span></div>
+    <div class="r" style="border-radius:14px"><span class="n">md</span></div>
+    <div class="r" style="border-radius:28px"><span class="n">xl</span></div>
+    <div class="r" style="border-radius:999px"><span class="n">pill</span></div>
+  </div>
+  <div class="div"></div>
+  <div class="grp">
+    <div class="e" style="box-shadow:var(--shadow-md)"></div>
+    <div class="e" style="box-shadow:var(--shadow-lg)"></div>
+    <div class="e" style="box-shadow:var(--glow-violet)"></div>
+  </div>
+</body>
+</html>

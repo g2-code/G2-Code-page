@@ -1,0 +1,34 @@
+<!-- @dsCard group="Colors" viewport="700x170" name="Semantic & Surfaces" subtitle="Status colors + surface / text roles" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--bg-page); display: grid; gap: 16px; }
+  .row { display: flex; gap: 10px; }
+  .chip { flex: 1; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+          font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: #fff; }
+  .surf { display: flex; gap: 10px; }
+  .stack { flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+  .s-lbl { font-family: var(--font-mono); font-size: 10px; color: var(--text-faint); margin-bottom: 8px; letter-spacing:.05em; }
+  .txt-strong { color: var(--text-strong); font-size: 14px; }
+  .txt-body { color: var(--text-body); font-size: 13px; }
+  .txt-muted { color: var(--text-muted); font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="chip" style="background:var(--success)">success</div>
+    <div class="chip" style="background:var(--warning); color:#231a06">warning</div>
+    <div class="chip" style="background:var(--danger)">danger</div>
+    <div class="chip" style="background:var(--info)">info</div>
+  </div>
+  <div class="surf">
+    <div class="stack" style="background:var(--surface-inset)"><div class="s-lbl">surface-inset</div><div class="txt-strong">Aa strong</div></div>
+    <div class="stack" style="background:var(--surface-card)"><div class="s-lbl">surface-card</div><div class="txt-body">Aa body</div></div>
+    <div class="stack" style="background:var(--surface-raised)"><div class="s-lbl">surface-raised</div><div class="txt-muted">Aa muted</div></div>
+    <div class="stack" style="background:var(--surface-hover)"><div class="s-lbl">surface-hover</div><div class="txt-strong">Aa</div></div>
+  </div>
+</body>
+</html>

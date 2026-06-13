@@ -1,0 +1,689 @@
+<!-- @dsCard group="Marketing" viewport="430x900" name="Landing Page — Diagnóstico" subtitle="Mobile-first lead-gen landing for G2Code" -->
+<!-- @startingPoint section="Marketing" subtitle="Full mobile-first landing page, 7 sections" viewport="430x900" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2Code — Diagnóstico Estratégico Gratuito</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<style>
+  /* ============ Page-scoped layout ============ */
+  body { background: var(--bg-page); overflow-x: hidden; }
+
+  .lp { --pad: clamp(20px, 5.5vw, 40px); --maxw: 1120px; position: relative; }
+  .lp section { position: relative; }
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding-left: var(--pad); padding-right: var(--pad); }
+
+  /* Smoke canvas background */
+  #smoke-bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+  /* Dark scrim — tames the smoke so text stays readable */
+  #smoke-scrim { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(6,5,11,0.42) 0%, rgba(6,5,11,0.28) 40%, rgba(6,5,11,0.48) 100%); }
+  /* Ambient grid overlay */
+  .lp::before {
+    content: ""; position: fixed; inset: 0; z-index: 2; pointer-events: none;
+    background:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px) 0 0 / 64px 64px,
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px) 0 0 / 64px 64px;
+    mask-image: radial-gradient(120% 80% at 50% 0%, #000 0%, transparent 70%);
+    opacity: .45;
+  }
+  .lp > * { position: relative; z-index: 3; }
+
+  /* ============ Nav ============ */
+  .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(var(--blur-md));
+         background: linear-gradient(to bottom, rgba(8,7,13,.85), rgba(8,7,13,.55)); border-bottom: 1px solid var(--border-subtle); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .nav img { height: 26px; width: auto; }
+  .nav-cta { font-family: var(--font-sans); font-size: 13.5px; font-weight: 600; color: var(--text-strong);
+             padding: 9px 16px; border-radius: var(--radius-pill); border: 1px solid var(--border-strong);
+             background: rgba(255,255,255,.02); transition: all var(--dur-base) var(--ease-out); cursor: pointer; }
+  .nav-cta:hover { border-color: var(--border-accent); box-shadow: var(--glow-violet); color: #fff; }
+
+  /* ============ Buttons ============ */
+  .btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-sans); font-weight: 600;
+         font-size: 16px; line-height: 1; border: none; cursor: pointer; border-radius: var(--radius-pill);
+         padding: 17px 28px; transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease-out), filter var(--dur-base); }
+  .btn-primary { color: #fff; background: var(--grad-brand); box-shadow: var(--glow-violet); }
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 0 0 1px rgba(139,61,237,.5), 0 18px 50px -10px rgba(123,31,232,.7); }
+  .btn-primary:active { transform: translateY(0) scale(.98); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ============ Eyebrow ============ */
+  .eyebrow { display: flex; width: fit-content; margin-left: auto; margin-right: auto;
+             align-items: center; gap: 10px; font-family: var(--font-mono);
+             font-size: 15px; letter-spacing: .22em; text-transform: uppercase;
+             color: var(--violet-200);
+             text-shadow: 0 0 18px rgba(168,111,244,0.7), 0 0 40px rgba(139,61,237,0.35); }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 32px; height: 1.5px; background: var(--grad-brand-soft); box-shadow: 0 0 12px rgba(139,61,237,0.85), 0 0 24px rgba(190,19,236,0.4); border-radius: 2px; flex-shrink: 0; }
+  .eyebrow::after { background: linear-gradient(to left, #4D0BE0, #BE13EC); }
+
+  /* gradient text helper */
+  .grad { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ============ HERO ============ */
+  .hero { padding-top: 0; padding-bottom: 0; text-align: center; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; top: -10%; left: 50%; transform: translateX(-50%);
+                  width: min(900px, 130%); height: 620px; background: var(--grad-glow); pointer-events: none; }
+  .hero h1 { font-family: var(--font-mono); font-size: clamp(40px, 9.5vw, 72px); line-height: 1.04; letter-spacing: -0.025em; max-width: 16ch; margin: 22px auto 0; text-shadow: 0 2px 24px rgba(0,0,0,0.7); }
+  .hero .sub { font-size: clamp(15px, 4vw, 19px); line-height: 1.6; color: var(--text-body); max-width: 56ch; margin: 22px auto 0; font-weight: 400; }
+  /* Logo takes exactly the top half of the viewport (below nav) */
+  .hero-logo { height: calc(50vh - 64px); margin: 0 auto; display: flex; align-items: center; justify-content: center;
+               animation: logoReveal 1.4s var(--ease-spring) both; }
+  .hero-logo img { width: clamp(200px, 52vw, 280px); mix-blend-mode: screen; filter: brightness(1.4) drop-shadow(0 0 32px rgba(190,19,236,0.7)); display: block; }
+  @keyframes logoReveal { from { opacity:0; transform:scale(.82); } to { opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce) { .hero-logo { animation: none; opacity: 1; } }
+  .hero-logo .tagline { font-family: var(--font-sans); font-size: clamp(13px, 3.4vw, 15px); color: var(--text-muted); max-width: 38ch; line-height: 1.5; }
+  .hero .cta-wrap { margin-top: 34px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+  .trust span { display: inline-flex; align-items: center; gap: 7px; font-size: 13.5px; color: var(--text-muted); font-weight: 500; }
+  .trust svg { width: 16px; height: 16px; color: var(--success); flex-shrink: 0; }
+
+  /* ============ PROBLEMS / STORYTELLING ============ */
+  .problems { padding: clamp(64px, 12vw, 120px) 0; }
+  .problems .head { max-width: 30ch; }
+  .prob-list { margin-top: clamp(40px, 7vw, 72px); display: grid; gap: clamp(16px, 3vw, 24px); }
+  .prob { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start;
+          padding: clamp(22px, 4.5vw, 34px); border: 1px solid var(--border); border-radius: var(--radius-xl);
+          background: rgba(14,12,23,0.82); backdrop-filter: blur(12px); }
+  .prob-ico { width: 48px; height: 48px; border-radius: var(--radius-md); display: grid; place-items: center;
+              background: var(--accent-soft); border: 1px solid var(--border-accent); color: var(--violet-200); }
+  .prob-ico svg { width: 23px; height: 23px; }
+  .prob h3 { font-size: clamp(19px, 4.6vw, 25px); line-height: 1.18; }
+  .prob p { margin: 10px 0 0; color: var(--text-muted); font-size: clamp(14px, 3.6vw, 16px); line-height: 1.6; max-width: 60ch; }
+  .prob-turn { text-align: center; margin-top: clamp(48px, 8vw, 80px); }
+  .prob-turn h3 { font-size: clamp(24px, 6vw, 40px); line-height: 1.12; letter-spacing: -0.02em; }
+  .prob-turn p { margin: 16px auto 0; max-width: 44ch; color: var(--text-body); font-size: clamp(15px, 4vw, 18px); }
+
+  /* ============ METHOD ============ */
+  .method { padding: clamp(64px, 12vw, 120px) 0; }
+  .section-head { text-align: center; max-width: 40ch; margin: 0 auto; }
+  .section-head h2 { font-size: clamp(28px, 6.4vw, 46px); line-height: 1.1; letter-spacing: -0.025em; margin-top: 18px; }
+  .section-head .sub { margin: 18px auto 0; color: var(--text-muted); font-size: clamp(15px, 4vw, 18px); line-height: 1.6; max-width: 50ch; }
+  .steps { margin-top: clamp(48px, 8vw, 80px); display: grid; gap: 0; position: relative; }
+  .step { display: grid; grid-template-columns: auto 1fr; gap: clamp(20px, 5vw, 36px); padding-bottom: clamp(36px, 6vw, 56px); position: relative; }
+  .step:last-child { padding-bottom: 0; }
+  .step-rail { display: flex; flex-direction: column; align-items: center; }
+  .step-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(20px, 5vw, 26px);
+              width: clamp(58px, 13vw, 74px); height: clamp(58px, 13vw, 74px); border-radius: 50%;
+              display: grid; place-items: center; color: #fff; background: var(--surface-raised);
+              border: 1px solid var(--border-accent); box-shadow: inset 0 0 0 1px rgba(255,255,255,.03), var(--shadow-md); flex-shrink: 0; }
+  .step-num span { background: var(--grad-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step-line { flex: 1; width: 1px; margin-top: 10px; background: linear-gradient(var(--border-accent), var(--border-subtle)); }
+  .step:last-child .step-line { display: none; }
+  .step-body { padding-top: clamp(10px, 2.5vw, 16px); }
+  .step-body h3 { font-size: clamp(20px, 5vw, 28px); line-height: 1.15; }
+  .step-body p { margin: 12px 0 0; color: var(--text-muted); font-size: clamp(14px, 3.7vw, 16.5px); line-height: 1.65; max-width: 56ch; }
+
+  /* ============ SOCIAL PROOF ============ */
+  .proof { padding: clamp(64px, 12vw, 120px) 0; }
+  .proof .head-wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+  .cases { margin-top: clamp(36px, 6vw, 56px); display: flex; gap: clamp(16px, 4vw, 24px);
+           overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+           padding: 6px var(--pad) 28px; scrollbar-width: none; }
+  .cases::-webkit-scrollbar { display: none; }
+  .case { scroll-snap-align: center; flex: 0 0 86%; max-width: 440px; border: 1px solid var(--border);
+          border-radius: var(--radius-xl); padding: clamp(24px, 5vw, 34px); background: rgba(14,12,23,0.88);
+          backdrop-filter: blur(14px); display: flex; flex-direction: column; gap: 18px; box-shadow: var(--shadow-md); }
+  .case:first-child { margin-left: max(0px, calc((100% - var(--maxw))/2)); }
+  .case-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .case-co { font-family: var(--font-display); font-weight: 600; color: var(--text-strong); font-size: 18px; }
+  .case-seg { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-faint); }
+  .case-metric { display: flex; align-items: baseline; gap: 10px; }
+  .case-metric b { font-family: var(--font-display); font-size: clamp(34px, 8vw, 46px); line-height: 1; font-weight: 700; }
+  .case-metric small { color: var(--text-muted); font-size: 13px; line-height: 1.3; }
+  .case-result { color: var(--text-body); font-size: 15px; line-height: 1.55; }
+  .case-quote { margin: 0; padding-top: 16px; border-top: 1px solid var(--divider); color: var(--text-muted);
+                font-size: 14px; line-height: 1.6; font-style: italic; }
+  .case-quote::before { content: "“"; color: var(--violet-300); font-family: var(--font-display); font-size: 22px; margin-right: 2px; }
+  .cases-hint { display: flex; align-items: center; gap: 8px; justify-content: center; margin-top: 2px;
+                font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--text-faint); }
+  .cases-hint svg { width: 15px; height: 15px; }
+
+  /* ============ SOLUTIONS ============ */
+  .solutions { padding: clamp(64px, 12vw, 120px) 0; }
+  .sol-grid { margin-top: clamp(40px, 7vw, 64px); display: grid; gap: clamp(16px, 3vw, 22px); grid-template-columns: 1fr; }
+  .sol { padding: clamp(26px, 5vw, 36px); border: 1px solid var(--border); border-radius: var(--radius-xl);
+         background: rgba(14,12,23,0.82); backdrop-filter: blur(12px);
+         position: relative; overflow: hidden; transition: border-color var(--dur-base), transform var(--dur-base) var(--ease-out); }
+  .sol::after { content: ""; position: absolute; inset: 0; background: var(--grad-glow); opacity: 0; transition: opacity var(--dur-slow); pointer-events: none; }
+  .sol:hover { border-color: var(--border-accent); transform: translateY(-3px); }
+  .sol:hover::after { opacity: .7; }
+  .sol-ico { width: 54px; height: 54px; border-radius: var(--radius-md); display: grid; place-items: center;
+             background: var(--accent-soft); border: 1px solid var(--border-accent); color: var(--violet-200); position: relative; z-index: 1; }
+  .sol-ico svg { width: 26px; height: 26px; }
+  .sol h3 { font-size: clamp(20px, 4.8vw, 25px); line-height: 1.2; margin-top: 22px; position: relative; z-index: 1; }
+  .sol p { margin: 12px 0 0; color: var(--text-muted); font-size: clamp(14px, 3.6vw, 16px); line-height: 1.6; position: relative; z-index: 1; }
+
+  /* ============ CTA section ============ */
+  .cta { padding: clamp(48px, 9vw, 96px) 0; }
+  .cta-box { max-width: 680px; margin: 0 auto; padding: 0 var(--pad); }
+  .cta-inner { position: relative; border-radius: var(--radius-2xl); border: 1px solid var(--border-accent);
+               overflow: hidden; padding: clamp(40px, 8vw, 72px) clamp(28px, 6vw, 64px); text-align: center;
+               background: radial-gradient(120% 140% at 50% 0%, rgba(123,31,232,.28), transparent 60%), rgba(12,10,22,0.82);
+               backdrop-filter: blur(16px); }
+  .cta-title { font-family: var(--font-display); font-size: clamp(28px, 6vw, 44px); font-weight: 700;
+               letter-spacing: -0.02em; line-height: 1.1; color: var(--text-strong); margin: 0 0 28px; }
+  .cta-divider { width: 100%; height: 1px; background: var(--divider); margin: 24px 0; }
+  .cta-checks { display: flex; flex-direction: column; gap: 14px; text-align: left; margin: 0 auto; max-width: 42ch; }
+  .cta-check { display: flex; align-items: center; gap: 13px; font-size: 15.5px; color: var(--text-body); font-weight: 500; }
+  .cta-check svg { width: 20px; height: 20px; color: var(--success); flex-shrink: 0; }
+  .cta-btn-wrap { margin-top: 32px; }
+  .cta-how { margin-top: 36px; }
+  .cta-how-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+                   color: var(--violet-300); text-shadow: 0 0 18px rgba(168,111,244,0.55); margin-bottom: 20px; }
+  .cta-steps { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+  .cta-step { display: flex; align-items: flex-start; gap: 14px; }
+  .cta-step-num { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--violet-300);
+                  background: var(--accent-soft); border: 1px solid var(--border-accent); border-radius: 50%;
+                  width: 28px; height: 28px; display: grid; place-items: center; flex-shrink: 0; margin-top: 1px; }
+  .cta-step p { margin: 0; font-size: 14px; color: var(--text-muted); line-height: 1.55; }
+
+  /* ============ COMMITMENTS + FAQ ============ */
+  .faq-sec { padding: clamp(64px, 12vw, 120px) 0 clamp(80px, 14vw, 140px); }
+  .commit-grid { margin-top: clamp(36px, 6vw, 52px); display: grid; gap: 14px; grid-template-columns: 1fr; }
+  .commit { display: flex; align-items: center; gap: 16px; padding: 18px 22px; border: 1px solid var(--border);
+            border-radius: var(--radius-lg); background: rgba(14,12,23,0.82); backdrop-filter: blur(12px); }
+  .commit-ico { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center;
+                background: var(--success-dim); color: var(--success); flex-shrink: 0; }
+  .commit-ico svg { width: 19px; height: 19px; }
+  .commit span { font-size: 15px; color: var(--text-body); font-weight: 500; line-height: 1.4; }
+
+  .faq { margin-top: clamp(44px, 7vw, 64px); border-top: 1px solid var(--divider); }
+  .faq-item { border-bottom: 1px solid var(--divider); }
+  .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px;
+           background: none; border: none; cursor: pointer; text-align: left; padding: clamp(20px, 4vw, 26px) 4px;
+           font-family: var(--font-display); font-weight: 600; color: var(--text-strong);
+           font-size: clamp(16px, 4vw, 20px); line-height: 1.3; transition: color var(--dur-base); }
+  .faq-q:hover { color: #fff; }
+  .faq-icon { flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border-strong);
+              display: grid; place-items: center; transition: all var(--dur-base) var(--ease-out); color: var(--text-muted); }
+  .faq-icon svg { width: 16px; height: 16px; transition: transform var(--dur-base) var(--ease-out); }
+  .faq-item.open .faq-icon { background: var(--grad-brand); border-color: transparent; color: #fff; }
+  .faq-item.open .faq-icon svg { transform: rotate(45deg); }
+  .faq-a { overflow: hidden; max-height: 0; transition: max-height var(--dur-slow) var(--ease-inout); }
+  .faq-a-inner { padding: 18px 22px 22px; color: var(--text-body); font-size: clamp(14px, 3.7vw, 16px); line-height: 1.65; max-width: 64ch;
+                  background: rgba(14,12,23,0.85); backdrop-filter: blur(12px);
+                  border-radius: var(--radius-md); margin: 0 0 16px; border: 1px solid var(--border); }
+
+  /* ============ Footer ============ */
+  .footer { border-top: 1px solid var(--border); padding: clamp(40px, 7vw, 64px) 0;
+             background: rgba(10,8,18,0.94); backdrop-filter: blur(16px); }
+  .footer .wrap { display: flex; flex-direction: column; gap: 22px; align-items: flex-start; }
+  .footer img { height: 26px; }
+  .footer p { color: var(--text-faint); font-size: 13px; line-height: 1.6; margin: 0; }
+  .footer .legal { font-family: var(--font-mono); font-size: 11px; letter-spacing: .04em; color: var(--text-faint); }
+
+  /* Typewriter cursor */
+  #tw-cursor { display: inline-block; color: var(--violet-300); font-weight: 300; margin-left: 1px;
+               animation: blink .75s step-end infinite; }
+  #tw-cursor.done { animation: none; opacity: 0; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  /* ============ Scroll reveal ============ */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+  /* ============ Desktop refinements ============ */
+  @media (min-width: 760px) {
+    .sol-grid { grid-template-columns: repeat(3, 1fr); }
+    .commit-grid { grid-template-columns: repeat(2, 1fr); }
+    .prob { grid-template-columns: auto 1fr; }
+  }
+  @media (min-width: 980px) {
+    .hero h1 { font-size: clamp(48px, 5.2vw, 68px); }
+  }
+</style>
+</head>
+<body>
+<canvas id="smoke-bg"></canvas>
+<div id="smoke-scrim"></div>
+<div class="lp">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="wrap">
+      <img src="../../assets/g2code-logo.png" alt="G2Code">
+      <button class="nav-cta" data-cta>Agendar Diagnóstico</button>
+    </div>
+  </nav>
+
+  <!-- SECTION 1 — HERO -->
+  <section class="hero" data-screen-label="Hero">
+    <div class="wrap">
+
+      <!-- Logo primeiro -->
+      <div class="hero-logo">
+        <img src="../../assets/g2code-logo.png" alt="G2Code">
+      </div>
+
+      <!-- Eyebrow -->
+      <span class="eyebrow reveal" style="transition-delay:.08s">Tecnologia · IA · Automação</span>
+
+      <!-- Título com typewriter -->
+      <h1 id="hero-tw-h1" class="reveal" style="transition-delay:.14s; min-height:3.2em;"></h1>
+
+      <!-- Subheadline estático -->
+      <p class="sub reveal" style="transition-delay:.2s; margin-bottom: 0; padding-bottom: clamp(40px,8vh,80px);">
+        Identificamos gargalos operacionais, implementamos soluções tecnológicas e criamos ferramentas para você gerenciar e impulsionar o crescimento da sua empresa.
+      </p>
+
+      <div class="cta-wrap reveal" style="transition-delay:.24s">
+        <button class="btn btn-primary" data-cta>
+          Agendar Diagnóstico Gratuito
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <div class="trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Diagnóstico Gratuito</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Soluções Personalizadas</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Acompanhamento Contínuo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — PROBLEMS -->
+  <section class="problems" data-screen-label="Problemas">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow reveal">O desafio</span>
+      </div>
+      <div class="prob-list">
+        <article class="prob reveal">
+          <div class="prob-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg></div>
+          <div>
+            <h3>Sua equipe gasta horas com tarefas repetitivas?</h3>
+            <p>Processos manuais consomem tempo, aumentam a chance de erros e impedem que sua equipe foque no que realmente gera resultados para o negócio.</p>
+          </div>
+        </article>
+        <article class="prob reveal">
+          <div class="prob-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div>
+          <div>
+            <h3>Você tem dificuldade para transformar dados em decisões?</h3>
+            <p>Informações espalhadas em planilhas, sistemas e relatórios dificultam a visualização do que realmente está acontecendo dentro da empresa.</p>
+          </div>
+        </article>
+        <article class="prob reveal">
+          <div class="prob-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></div>
+          <div>
+            <h3>Sua operação cresce, mas os problemas crescem junto?</h3>
+            <p>À medida que a empresa evolui, processos mal estruturados geram retrabalho, atrasos e perda de eficiência.</p>
+          </div>
+        </article>
+      </div>
+      <div class="prob-turn reveal">
+        <h3>Se identificou com algum<br>desses desafios?</h3>
+        <p>Foi exatamente para resolver situações como essas que surgiu a <span class="grad">G2Code</span>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 — METHOD -->
+  <section class="method" data-screen-label="Método">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow reveal">Método G2Code</span>
+        <h2 class="reveal" style="transition-delay:.06s">Como transformamos desafios em resultados.</h2>
+        <p class="sub reveal" style="transition-delay:.1s">Nossa metodologia foi criada para identificar oportunidades, implementar soluções eficientes e garantir uma evolução contínua do seu negócio.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-rail"><div class="step-num"><span>01</span></div><div class="step-line"></div></div>
+          <div class="step-body">
+            <h3>Diagnóstico Estratégico</h3>
+            <p>Realizamos uma reunião gratuita de aproximadamente 1 hora para entender o funcionamento da sua empresa, identificar gargalos, desperdícios e oportunidades de crescimento, além de apresentar um panorama inicial do que pode ser melhorado.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-rail"><div class="step-num"><span>02</span></div><div class="step-line"></div></div>
+          <div class="step-body">
+            <h3>Desenvolvimento e Implementação</h3>
+            <p>Com base no diagnóstico, desenvolvemos e apresentamos uma proposta personalizada para sua empresa, utilizando tecnologia, inteligência artificial e automação de forma estratégica para resolver os desafios identificados e potencializar seus resultados.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-rail"><div class="step-num"><span>03</span></div></div>
+          <div class="step-body">
+            <h3>Evolução Contínua</h3>
+            <p>Após a implementação, acompanhamos os resultados da solução, oferecemos suporte contínuo e identificamos novas oportunidades de melhoria para garantir a evolução constante do seu negócio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 — SOCIAL PROOF -->
+  <section class="proof" data-screen-label="Prova Social">
+    <div class="head-wrap">
+      <div class="section-head" style="text-align:left;margin:0;max-width:36ch;">
+        <span class="eyebrow reveal">Resultados reais</span>
+        <h2 class="reveal" style="transition-delay:.06s">Empresas que já transformaram seus resultados com a G2Code.</h2>
+      </div>
+    </div>
+    <div class="cases reveal">
+      <article class="case">
+        <div class="case-top"><span class="case-co">Distribuidora Norte</span><span class="case-seg">Logística</span></div>
+        <div class="case-metric"><b class="grad">70%</b><small>menos tempo<br>em atendimentos</small></div>
+        <p class="case-result">Redução de 70% no tempo gasto com atendimentos através da implementação de uma automação com IA integrada ao WhatsApp.</p>
+        <p class="case-quote">A solução trouxe mais organização, controle e produtividade para toda a equipe.</p>
+      </article>
+      <article class="case">
+        <div class="case-top"><span class="case-co">Clínica Vértice</span><span class="case-seg">Saúde</span></div>
+        <div class="case-metric"><b class="grad">3x</b><small>mais agendamentos<br>processados</small></div>
+        <p class="case-result">Automação de confirmações e triagem inicial permitiu triplicar o volume de agendamentos sem ampliar a equipe.</p>
+        <p class="case-quote">Hoje a recepção foca no paciente, não na planilha.</p>
+      </article>
+      <article class="case">
+        <div class="case-top"><span class="case-co">Grupo Meridian</span><span class="case-seg">Varejo</span></div>
+        <div class="case-metric"><b class="grad">+22%</b><small>de margem após<br>painel de dados</small></div>
+        <p class="case-result">Centralizamos dados de vendas em um painel único, revelando gargalos de estoque e elevando a margem em 22%.</p>
+        <p class="case-quote">Pela primeira vez enxergamos a operação inteira em um só lugar.</p>
+      </article>
+    </div>
+    <div class="cases-hint reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      Arraste para ver mais
+    </div>
+  </section>
+
+  <!-- SECTION 5 — SOLUTIONS -->
+  <section class="solutions" data-screen-label="Soluções">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow reveal">Soluções</span>
+        <h2 class="reveal" style="transition-delay:.06s">Soluções estratégicas para impulsionar o crescimento da sua empresa.</h2>
+      </div>
+      <div class="sol-grid">
+        <article class="sol reveal">
+          <div class="sol-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4 4 4 0 0 1 0 8 4 4 0 0 1-8 0 4 4 0 0 1 0-8 4 4 0 0 1 4-4Z"/><path d="M12 7v4l2 2"/></svg></div>
+          <h3>Inteligência Artificial Aplicada ao seu Negócio</h3>
+          <p>Implementamos soluções com IA para automatizar processos, aumentar a produtividade e reduzir tarefas operacionais.</p>
+        </article>
+        <article class="sol reveal" style="transition-delay:.08s">
+          <div class="sol-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Desenvolvimento de Software Sob Medida</h3>
+          <p>Criamos sistemas personalizados de acordo com a realidade e as necessidades específicas da sua empresa.</p>
+        </article>
+        <article class="sol reveal" style="transition-delay:.16s">
+          <div class="sol-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6" rx="1"/><rect x="13" y="7" width="3" height="10" rx="1"/></svg></div>
+          <h3>Gestão Inteligente do seu Negócio</h3>
+          <p>Transformamos dados em informações claras para ajudar você a tomar decisões mais rápidas e ter mais controle sobre sua empresa.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6 — CTA PRINCIPAL -->
+  <section class="cta" data-screen-label="CTA">
+    <div class="cta-box reveal">
+      <div class="cta-inner">
+
+        <h2 class="cta-title">Agende o seu<br>Diagnóstico Gratuito</h2>
+
+        <div class="cta-divider"></div>
+
+        <div class="cta-checks">
+          <div class="cta-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Reunião de Diagnóstico Estratégico Gratuita de 1 Hora
+          </div>
+          <div class="cta-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Sem compromisso de contratação
+          </div>
+        </div>
+
+        <div class="cta-divider"></div>
+
+        <div class="cta-btn-wrap">
+          <!-- ⚠️ Substitua o número abaixo pelo número do WhatsApp da G2Code -->
+          <a href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20gratuito."
+             target="_blank" rel="noopener" style="text-decoration:none;">
+            <button class="btn btn-primary" style="font-size:16px;padding:18px 32px;">
+              Agendar Diagnóstico Gratuito
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.119 1.523 5.854L.055 23.246a.75.75 0 0 0 .916.916l5.392-1.468A11.93 11.93 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.694-.507-5.234-1.393l-.376-.219-3.898 1.061 1.062-3.897-.22-.376A9.96 9.96 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+            </button>
+          </a>
+        </div>
+
+        <div class="cta-how">
+          <p class="cta-how-label">— Como funciona? —</p>
+          <div class="cta-steps">
+            <div class="cta-step"><div class="cta-step-num">1</div><p>Escolha a melhor data e horário para você.</p></div>
+            <div class="cta-step"><div class="cta-step-num">2</div><p>Você receberá um e-mail de confirmação e lembretes no dia da reunião.</p></div>
+            <div class="cta-step"><div class="cta-step-num">3</div><p>30 minutos antes do horário marcado, você receberá um novo lembrete e um link de acesso para participar da reunião online.</p></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7 — COMMITMENTS + FAQ -->
+  <section class="faq-sec" data-screen-label="FAQ">
+    <div class="wrap">
+      <div class="section-head" style="text-align:left;margin:0;max-width:34ch;">
+        <span class="eyebrow reveal">Confiança</span>
+        <h2 class="reveal" style="transition-delay:.06s">Compromissos e Perguntas Frequentes</h2>
+      </div>
+
+      <div class="commit-grid">
+        <div class="commit reveal"><div class="commit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span>Diagnóstico gratuito e sem compromisso</span></div>
+        <div class="commit reveal" style="transition-delay:.05s"><div class="commit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span>Transparência em todas as etapas</span></div>
+        <div class="commit reveal" style="transition-delay:.1s"><div class="commit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span>Conformidade com a LGPD</span></div>
+        <div class="commit reveal" style="transition-delay:.15s"><div class="commit-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span>Suporte contínuo após a implementação</span></div>
+      </div>
+
+      <div class="faq reveal">
+        <div class="faq-item">
+          <button class="faq-q">O diagnóstico realmente é gratuito?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Sim. Realizamos uma reunião de aproximadamente 1 hora para entender seu negócio, identificar oportunidades e esclarecer dúvidas, sem qualquer compromisso.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Minha empresa precisa ser grande para contratar a G2Code?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Não. Desenvolvemos soluções para empresas de diferentes portes, sempre adaptando a tecnologia às necessidades de cada negócio.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Quanto tempo leva para implementar uma solução?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">O prazo varia conforme a complexidade do projeto. Antes de iniciar qualquer implementação, apresentamos uma proposta com escopo e cronograma definidos.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">A G2Code oferece suporte após a entrega?<span class="faq-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span></button>
+          <div class="faq-a"><div class="faq-a-inner">Sim. Oferecemos suporte contínuo e acompanhamento dos resultados para garantir o melhor desempenho das soluções implementadas.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap">
+      <img src="../../assets/g2code-logo.png" alt="G2Code">
+      <p>Tecnologia estratégica para empresas que querem crescer mais e operar melhor.<br>IA · Automação · Desenvolvimento sob medida.</p>
+      <span class="legal">© 2026 G2Code · Em conformidade com a LGPD</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Typewriter effect — h1 with gradient-aware word segments
+  (function() {
+    const h1 = document.getElementById('hero-tw-h1');
+    if (!h1) return;
+
+    // Segments: [text, isGrad]
+    const segments = [
+      ['Aumente', true],
+      [' a efici\u00eancia da sua empresa com ', false],
+      ['Tecnologia', true],
+      [' e ', false],
+      ['IA', true],
+      [' aplicadas ao seu neg\u00f3cio.', false],
+    ];
+
+    // Pre-build span elements (hidden initially)
+    const spans = segments.map(([text, grad]) => {
+      const s = document.createElement('span');
+      if (grad) s.className = 'grad';
+      h1.appendChild(s);
+      return { el: s, text, pos: 0 };
+    });
+
+    // Cursor
+    const cur = document.createElement('span');
+    cur.id = 'tw-cursor'; cur.setAttribute('aria-hidden','true'); cur.textContent = '|';
+    h1.appendChild(cur);
+
+    let seg = 0;
+    const DELAY_START = 800;
+    const SPEED_MS    = 38;
+
+    function typeNext() {
+      if (seg >= spans.length) {
+        setTimeout(() => cur.classList.add('done'), 500);
+        return;
+      }
+      const s = spans[seg];
+      if (s.pos < s.text.length) {
+        s.el.textContent += s.text[s.pos++];
+        setTimeout(typeNext, SPEED_MS + (Math.random() * 20 - 8));
+      } else {
+        seg++;
+        setTimeout(typeNext, SPEED_MS);
+      }
+    }
+    setTimeout(typeNext, DELAY_START);
+  })();
+
+  // Scroll reveal — manual rect check (robust even when IO is unreliable in embedded frames)
+  const reveals = Array.from(document.querySelectorAll('.reveal'));
+  function checkReveals() {
+    const vh = window.innerHeight || document.documentElement.clientHeight;
+    for (let i = reveals.length - 1; i >= 0; i--) {
+      const el = reveals[i];
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.92 && r.bottom > 0) {
+        el.classList.add('in');
+        reveals.splice(i, 1);
+      }
+    }
+  }
+  checkReveals();
+  window.addEventListener('scroll', checkReveals, { passive: true });
+  window.addEventListener('resize', checkReveals);
+  window.addEventListener('load', checkReveals);
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const ans = item.querySelector('.faq-a');
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => {
+        if (i !== item) { i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      if (open) { item.classList.remove('open'); ans.style.maxHeight = null; }
+      else { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; }
+    });
+  });
+
+  // CTA stub
+  document.querySelectorAll('[data-cta]').forEach(b => b.addEventListener('click', () => {
+    const t = document.querySelector('.cta');
+    window.scrollTo({ top: t.offsetTop - 40, behavior: 'smooth' });
+  }));
+</script>
+
+<script>
+(function(){
+  const canvas = document.getElementById('smoke-bg');
+  const gl = canvas.getContext('webgl2');
+  if (!gl) return;
+
+  const SMOKE_COLOR = [0.30, 0.07, 0.62]; // deeper violet — more visible but not blown out
+
+  const vertSrc = '#version 300 es\nprecision highp float;\nin vec4 position;\nvoid main(){gl_Position=position;}';
+
+  const fragSrc = `#version 300 es
+precision highp float;
+out vec4 O;
+uniform float time;
+uniform vec2 resolution;
+uniform vec3 u_color;
+#define FC gl_FragCoord.xy
+#define R resolution
+#define T (time+660.)
+float rnd(vec2 p){p=fract(p*vec2(12.9898,78.233));p+=dot(p,p+34.56);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);return mix(mix(rnd(i),rnd(i+vec2(1,0)),u.x),mix(rnd(i+vec2(0,1)),rnd(i+1.),u.x),u.y);}
+float fbm(vec2 p){float t=.0,a=1.;for(int i=0;i<5;i++){t+=a*noise(p);p*=mat2(1,-1.2,.2,1.2)*2.;a*=.5;}return t;}
+void main(){
+  vec2 uv=(FC-.5*R)/R.y;
+  vec3 col=vec3(1);
+  uv.x+=.25;
+  uv*=vec2(2,1);
+  float n=fbm(uv*.28-vec2(T*.018,0));
+  n=noise(uv*3.+n*2.);
+  col.r-=fbm(uv+vec2(0,T*.026)+n);
+  col.g-=fbm(uv*1.003+vec2(0,T*.026)+n+.003);
+  col.b-=fbm(uv*1.006+vec2(0,T*.026)+n+.006);
+  col=mix(col,u_color,dot(col,vec3(.21,.71,.07)));
+  col*=0.86;
+  col=mix(vec3(.05),col,min(time*.08,1.));
+  col=clamp(col,.05,.92);
+  O=vec4(col,1);
+}`;
+
+  function compileShader(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
+    return s;
+  }
+
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vertSrc));
+  gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fragSrc));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) console.error(gl.getProgramInfoLog(prog));
+
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,1,-1,-1,1,1,1,-1]), gl.STATIC_DRAW);
+  const posLoc = gl.getAttribLocation(prog, 'position');
+  gl.enableVertexAttribArray(posLoc);
+  gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+  const uRes   = gl.getUniformLocation(prog, 'resolution');
+  const uTime  = gl.getUniformLocation(prog, 'time');
+  const uColor = gl.getUniformLocation(prog, 'u_color');
+
+  function resize() {
+    const dpr = Math.max(1, devicePixelRatio);
+    canvas.width  = innerWidth  * dpr;
+    canvas.height = innerHeight * dpr;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function loop(now) {
+    gl.clearColor(0.04, 0.03, 0.07, 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.uniform2f(uRes, canvas.width, canvas.height);
+    gl.uniform1f(uTime, now * 1e-3);
+    gl.uniform3fv(uColor, SMOKE_COLOR);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(loop);
+  }
+  loop(0);
+})();
+</script>
+</body>
+</html>

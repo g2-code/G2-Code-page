@@ -1,0 +1,75 @@
+<!-- @dsCard group="Components" viewport="700x340" name="Core — Buttons, Badges, Cards, Inputs" subtitle="Button · Badge · Card · Input · Accordion" -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; padding: 26px; background: var(--bg-page); }
+  .grid { display: grid; gap: 22px; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .panel { display: grid; gap: 18px; grid-template-columns: 1.1fr 1fr; align-items: start; }
+  .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--text-faint); margin-bottom: 10px; }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+
+  <script type="text/babel" data-presets="react">
+    const { Button, Badge, Card, Input, Accordion } = window.G2CodeDesignSystem_8e4259;
+    const Arrow = () => (<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>);
+    const Mail = () => (<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>);
+
+    function Demo() {
+      return (
+        <div className="grid">
+          <div>
+            <div className="lbl">Buttons</div>
+            <div className="row">
+              <Button variant="primary" iconRight={<Arrow/>}>Agendar Diagnóstico</Button>
+              <Button variant="secondary">Saiba mais</Button>
+              <Button variant="ghost">Cancelar</Button>
+              <Button variant="primary" size="sm">Pequeno</Button>
+              <Button variant="primary" disabled>Desativado</Button>
+            </div>
+          </div>
+          <div className="panel">
+            <div>
+              <div className="lbl">Badges</div>
+              <div className="row">
+                <Badge eyebrow>Método G2Code</Badge>
+              </div>
+              <div className="row" style={{marginTop:'12px'}}>
+                <Badge tone="accent">IA</Badge>
+                <Badge tone="neutral">Automação</Badge>
+                <Badge tone="success">LGPD</Badge>
+              </div>
+            </div>
+            <div>
+              <div className="lbl">Input</div>
+              <Input label="E-mail corporativo" type="email" placeholder="voce@empresa.com" icon={<Mail/>} />
+            </div>
+          </div>
+          <div className="panel">
+            <Card hover>
+              <Badge tone="accent" style={{marginBottom:'12px'}}>Solução</Badge>
+              <h3 style={{margin:'0 0 8px', fontSize:'19px'}}>Card com hover</h3>
+              <p style={{margin:0, color:'var(--text-muted)', fontSize:'14px', lineHeight:1.55}}>Painel escuro com borda sutil e brilho violeta no hover.</p>
+            </Card>
+            <Accordion defaultOpen={0} items={[
+              { q: 'O diagnóstico é gratuito?', a: 'Sim — uma reunião de ~1 hora, sem compromisso.' },
+              { q: 'Vocês oferecem suporte?', a: 'Sim, acompanhamento contínuo após a entrega.' },
+            ]} />
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+  </script>
+</body>
+</html>

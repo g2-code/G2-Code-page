@@ -1,0 +1,29 @@
+<!-- @dsCard group="Colors" viewport="700x190" name="Brand Gradient" subtitle="The G2 signature: indigo → purple → magenta" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--bg-page); }
+  .wrap { display: grid; gap: 14px; }
+  .bar { height: 76px; border-radius: var(--radius-lg); background: var(--grad-brand); box-shadow: var(--glow-violet); }
+  .stops { display: flex; gap: 10px; }
+  .stop { flex: 1; }
+  .sw { height: 30px; border-radius: 8px; }
+  .lbl { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 6px; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar"></div>
+    <div class="stops">
+      <div class="stop"><div class="sw" style="background:#4D0BE0"></div><div class="lbl">#4D0BE0 indigo</div></div>
+      <div class="stop"><div class="sw" style="background:#6A12E6"></div><div class="lbl">#6A12E6 violet</div></div>
+      <div class="stop"><div class="sw" style="background:#8B14E0"></div><div class="lbl">#8B14E0 purple</div></div>
+      <div class="stop"><div class="sw" style="background:#BE13EC"></div><div class="lbl">#BE13EC magenta</div></div>
+      <div class="stop"><div class="sw" style="background:#D622E8"></div><div class="lbl">#D622E8 fuchsia</div></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!-- @dsCard group="Brand" viewport="700x200" name="Surface Motifs" subtitle="Glow, glass and hairline grid on near-black" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px; background: var(--bg-page); display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .tile { position: relative; height: 156px; border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); }
+  .t-glow { background: var(--bg-base); }
+  .t-glow::before { content:""; position:absolute; inset:0; background: var(--grad-glow); }
+  .t-grid { background:
+      linear-gradient(var(--border-subtle) 1px, transparent 1px) 0 0/26px 26px,
+      linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px) 0 0/26px 26px,
+      var(--bg-base); }
+  .glass { position: absolute; inset: 28px; border-radius: 14px; background: var(--glass-bg); backdrop-filter: blur(var(--blur-md)); border: 1px solid var(--glass-border); }
+  .t-grad { background: var(--grad-brand); }
+  .lbl { position:absolute; bottom:10px; left:12px; font-family:var(--font-mono); font-size:10px; color:var(--text-muted); letter-spacing:.04em; }
+  .t-grad .lbl { color: rgba(255,255,255,.85); }
+</style>
+</head>
+<body>
+  <div class="tile t-glow"><span class="lbl">grad-glow</span></div>
+  <div class="tile t-grid"><div class="glass"></div><span class="lbl">glass + grid</span></div>
+  <div class="tile t-grad"><span class="lbl">grad-brand</span></div>
+</body>
+</html>
